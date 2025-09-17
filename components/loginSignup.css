@@ -1,0 +1,297 @@
+.modal {
+  display: none; /* ẩn mặc định */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.4); /* nền mờ */
+  animation: fadeInModal 0.5s ease;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: 480px;
+  max-width: 90%;
+  margin: 10% auto; /* căn giữa theo chiều dọc */
+  text-align: center;
+  animation: fadeInModal 0.5s ease;
+  position: relative;
+}
+
+.modal-content h2 {
+  margin-bottom: 25px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* Nút đóng (x) */
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #555;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.close:hover {
+  color: #000;
+}
+
+/* Input */
+.modal-content input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.modal-content input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 4px rgba(255,102,0,0.4);
+}
+
+/* Nút đăng nhập */
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: #ff6600;
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-login:hover {
+  background: #e65c00;
+}
+
+/* Text giữa */
+.or {
+  margin: 18px 0 12px;
+  font-size: 13px;
+  color: #777;
+  position: relative;
+}
+.or::before,
+.or::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+}
+.or::before { left: 0; }
+.or::after { right: 0; }
+
+/* Social login */
+.social-login {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.social-login button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.google { background: #dd4b39; }
+.facebook { background: #3b5998; }
+
+/* Link đăng ký */
+.register {
+  font-size: 13px;
+  color: #333;
+}
+.register a {
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* Link về trang chủ */
+.btn-home {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  text-align: center;
+  background: #330202;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn-home:hover {
+  background: #330202;
+  color: white;
+}
+
+/* Animation riêng cho modal login */
+@keyframes fadeInModal {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Signup Container */
+.signup-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.signup-box {
+  background: #fff;
+  padding: 50px 40px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  width: 480px;
+  max-width: 90%;
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.signup-box h2 {
+  margin-bottom: 25px;
+  font-size: 20px;
+  color: #333;
+}
+
+/* Input */
+.signup-box input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.signup-box input:focus {
+  border-color: #ff6600;
+  box-shadow: 0 0 4px rgba(255,102,0,0.4);
+}
+
+/* Nút đăng ký */
+.btn-signup {
+  width: 100%;
+  padding: 12px;
+  background: #e60000; /* màu đỏ khác với login */
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-signup:hover {
+  background: #cc0000;
+}
+
+/* Text giữa (dùng chung với login .or) */
+.or {
+  margin: 18px 0 12px;
+  font-size: 13px;
+  color: #777;
+  position: relative;
+}
+.or::before,
+.or::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #ddd;
+}
+.or::before { left: 0; }
+.or::after { right: 0; }
+
+/* Social signup → dùng chung class với login */
+.social-login {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.social-login button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.google { background: #dd4b39; }
+.facebook { background: #3b5998; }
+
+/* Link chuyển qua login */
+.register {
+  font-size: 13px;
+  color: #333;
+}
+.register a {
+  color: #ff6600;
+  text-decoration: none;
+  font-weight: bold;
+}
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* Nút về trang chủ */
+.btn-home {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  text-align: center;
+  background: #330202;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn-home:hover {
+  background: #220101;
+  color: white;
+}
+

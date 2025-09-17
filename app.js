@@ -125,3 +125,56 @@ function updateProductSlide() {
     productList.style.transition = "transform 0.5s ease"; // hiệu ứng mượt
     productList.style.transform = `translateX(-${productIndex * cardWidth}px)`;
 }
+
+
+
+
+// Them js cho phan dang nhap
+fetch("/components/header.html")
+  .then((res) => res.text())
+  .then((data) => {
+    document.getElementById("header").innerHTML = data;
+
+    // Login modal
+    const loginModal = document.getElementById("loginModal");
+    const signupModal = document.getElementById("signupModal");
+
+    // Nút mở login
+    document.getElementById("openLogin").onclick = function () {
+      loginModal.style.display = "block";
+    };
+
+    // Nút đóng login (X)
+    document.querySelector("#loginModal .close").onclick = function () {
+      loginModal.style.display = "none";
+    };
+
+    // Link "Đăng ký ngay!" -> mở signup
+    document.querySelector("#loginModal .register a").onclick = function (e) {
+      e.preventDefault();
+      loginModal.style.display = "none";
+      signupModal.style.display = "block";
+    };
+
+    // Nút đóng signup (X)
+    document.querySelector("#signupModal .close").onclick = function () {
+      signupModal.style.display = "none";
+    };
+
+    // Link "Đăng nhập" trong signup -> quay lại login
+    document.getElementById("openLoginFromSignup").onclick = function (e) {
+      e.preventDefault();
+      signupModal.style.display = "none";
+      loginModal.style.display = "block";
+    };
+
+    // Đóng modal khi click ra ngoài
+    window.onclick = function (e) {
+      if (e.target == loginModal) {
+        loginModal.style.display = "none";
+      }
+      if (e.target == signupModal) {
+        signupModal.style.display = "none";
+      }
+    };
+  });
